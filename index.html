@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Instalasi Webmin</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Poppins:wght@400;700&display=swap');
+
+        /* Tema dasar (Dark Mode) */
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Kontainer utama untuk tutorial */
+        .tutorial-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 20px rgba(0, 255, 135, 0.1);
+            overflow: hidden; /* Penting untuk animasi */
+        }
+
+        /* Header dengan nama Anda */
+        .creator-credit {
+            text-align: center;
+            font-size: 1.2em;
+            color: #00ff87; /* Warna hijau neon */
+            padding: 20px;
+            background-color: #252525;
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            border-bottom: 1px solid #333;
+        }
+
+        /* Judul utama dengan efek mengetik */
+        h1 {
+            text-align: center;
+            color: #00ff87;
+            font-family: 'Fira Code', monospace;
+            padding: 20px;
+        }
+
+        /* Efek kursor mengetik */
+        h1::after {
+            content: '_';
+            opacity: 1;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Styling untuk setiap langkah */
+        .step {
+            padding: 25px 30px;
+            border-bottom: 1px solid #333;
+            opacity: 0; /* Mulai dengan transparan */
+            transform: translateY(30px); /* Mulai dari sedikit ke bawah */
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .step:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            border-bottom: 2px solid #00ff87;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        /* Styling untuk blok kode agar terlihat seperti terminal */
+        code {
+            display: block;
+            background-color: #2a2a2a;
+            color: #00ff87; /* Teks kode warna hijau */
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Fira Code', monospace;
+            font-size: 1.1em;
+            border: 1px solid #444;
+            white-space: pre-wrap; /* Agar kode panjang bisa wrap */
+        }
+        
+        /* Styling untuk kode di dalam paragraf */
+        p > code, li > code {
+            display: inline;
+            background-color: #333;
+            color: #f0f0f0;
+            padding: 3px 6px;
+            border-radius: 3px;
+        }
+
+        strong {
+            color: #00ff87;
+            font-weight: 700;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            background: rgba(0, 255, 135, 0.05);
+            margin-bottom: 10px;
+            padding: 10px;
+            border-left: 4px solid #00ff87;
+        }
+
+        /* Animasi untuk memunculkan setiap langkah */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="tutorial-container">
+        
+        <div class="creator-credit">
+            Dibuat oleh Ganang
+            <br>
+            <span style="font-size: 0.8em; color: #aaa;">(Setup: Adapter 1 Bridge)</span>
+        </div>
+
+        <h1 id="main-title"></h1>
+
+        <div class="step" id="step1">
+            <h2>Langkah 1: Transfer File</h2>
+            <p>Pastikan VM Debian sudah menyala dan terhubung ke jaringan (Mode Bridge).</p>
+            <p>Cek IP di Debian dengan <code>ip a</code> lalu buka <strong>FileZilla</strong> dan masukkan data koneksi:</p>
+            <ul>
+                <li><strong>Host:</strong> IP Address VM Debian Anda (misal: <code>sftp://192.168.1.10</code>)</li>
+                <li><strong>Username:</strong> <code>root</code></li>
+                <li><strong>Password:</strong> Password root Anda</li>
+                <li><strong>Port:</strong> <code>22</code></li>
+            </ul>
+
+            <p style="margin-top: 25px;"><strong>Jika Gagal (Error: Access Denied):</strong></p>
+            <p>Jika Anda mendapatkan error "Access denied" atau "Authentication failed", server SSH Anda mungkin memblokir login root. Lakukan ini di terminal Debian:</p>
+            <p>1. Edit file konfigurasi SSH:</p>
+            <code>nano /etc/ssh/sshd_config</code>
+            <p>2. Cari baris <code>#PermitRootLogin</code>, hapus tanda <code>#</code>, dan ubah menjadi <code>yes</code>. Hasilnya harus seperti ini:</p>
+            <code style="color: #ffffff; background-color: #2a2a2a;">PermitRootLogin yes</code>
+            <p>3. Simpan file (Ctrl+O, Enter, Ctrl+X) dan restart SSH:</p>
+            <code>systemctl restart ssh</code>
+            <p>Setelah itu, coba hubungkan FileZilla lagi.</p>
+            <p style="margin-top: 25px;">Setelah berhasil terhubung, pindahkan file <code>webmin-1.981.tar.gz</code> ke direktori <code>/root</code> di Debian.</p>
+        </div>
+
+        <div class="step" id="step2">
+            <h2>Langkah 2: Ekstrak File</h2>
+            <p>Kembali ke terminal Debian. Pindah ke direktori root dan ekstrak file yang baru saja ditransfer.</p>
+            <code>cd /root
+tar -xvzf webmin-1.981.tar.gz</code>
+        </div>
+
+        <div class="step" id="step3">
+            <h2>Langkah 3: Masuk ke Direktori</h2>
+            <p>Setelah diekstrak, akan muncul folder baru. Masuk ke folder tersebut.</p>
+            <code>ls
+cd webmin-1.981</code>
+        </div>
+
+        <div class="step" id="step4">
+            <h2>Langkah 4: Jalankan Instalasi</h2>
+            <p>Jalankan skrip setup untuk memulai proses instalasi.</p>
+            <code>bash setup.sh</code>
+        </div>
+
+        <div class="step" id="step5">
+            <h2>Langkah 5: Konfigurasi Awal</h2>
+            <p>Skrip instalasi akan menanyakan beberapa pertanyaan. Anda bisa menekan <strong>Enter</strong> untuk nilai default, kecuali untuk beberapa bagian:</p>
+            <ul>
+                <li><code>Config directory:</code> <strong>Enter</strong> (/etc/webmin)</li>
+                <li><code>Log directory:</code> <strong>Enter</strong> (/var/webmin)</li>
+                <li><code>Full path to perl:</code> <strong>Enter</strong> (/usr/bin/perl)</li>
+                <li><code>Web server port:</code> <strong>Enter</strong> (10000)</li>
+                <li><code>Login name:</code> <strong>admin</strong> (lalu Enter)</li>
+                <li><code>Login password:</code> <strong>(Ketik password baru Anda)</strong> (lalu Enter)</li>
+                <li><code>Use SSL:</code> <strong>n</strong> (lalu Enter)</li>
+                <li><code>Start Webmin at boot time:</code> <strong>y</strong> (lalu Enter)</li>
+            </ul>
+        </div>
+        
+        <div class="step" id="step6">
+            <h2>Langkah 6: Jalankan Service Webmin</h2>
+            <p>Setelah instalasi selesai, pastikan layanan Webmin berjalan. Jika Anda tidak bisa mengaksesnya di browser, jalankan perintah ini di terminal Debian:</p>
+            <code>systemctl start webmin</code>
+            <p>Anda juga bisa mengecek statusnya dengan <code>systemctl status webmin</code>.</p>
+        </div>
+
+        <div class="step" id="step7">
+            <h2>Langkah 7: Selesai!</h2>
+            <p>Instalasi selesai! Webmin sekarang berjalan.</p>
+            <p>Buka browser (Firefox/Chrome) dan akses Webmin melalui:</p>
+            <code>http://IP_DEBIAN_ANDA:10000</code>
+            <p>Login dengan username <strong>admin</strong> dan password yang baru saja Anda buat.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Efek Mengetik untuk Judul
+        const titleText = "Tutorial Instalasi Webmin di Debian 12";
+        const titleElement = document.getElementById('main-title');
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < titleText.length) {
+                titleElement.innerHTML += titleText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 70); // Kecepatan mengetik (ms)
+            } else {
+                // Hapus kursor setelah selesai mengetik
+                titleElement.style.borderRight = 'none';
+                titleElement.classList.remove('typing');
+            }
+        }
+
+        // Efek Memunculkan Step satu per satu
+        function revealSteps() {
+            const steps = document.querySelectorAll('.step');
+            let delay = 500; // Mulai setelah animasi judul (kurang lebih)
+
+            steps.forEach(step => {
+                setTimeout(() => {
+                    step.style.opacity = '1';
+                    step.style.transform = 'translateY(0)';
+                }, delay);
+                delay += 500; // Waktu jeda antar step (ms)
+            });
+        }
+
+        // Mulai animasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            typeWriter();
+            revealSteps();
+        });
+    </script>
+
+</body>
+</html>
